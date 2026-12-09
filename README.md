@@ -114,7 +114,15 @@ so it prints the same anywhere. Keep it to one page: `pdfinfo public/en-resume.p
 
 ## Deploy
 
-The site runs on a Windows box behind Cloudflare, as a scheduled task that starts at boot. One command deploys:
+The site runs behind Cloudflare on a home server. On Linux it is a systemd user unit that runs `npm start` in the checkout, and one command deploys:
+
+```sh
+./deploy.sh              # --no-pull: deploy what's checked out, --rollback: previous build
+```
+
+It pulls, runs the tests, builds into `.next-build` while the site keeps serving `.next`, smoke-tests that build on a spare port and only then swaps the two folders and restarts the unit (`tjabo-dev`, override with `TJABO_UNIT`). The new build must answer `/api/health` with its own `BUILD_ID` and serve the home page within 60 seconds, or the previous build (`.next-prev`) is switched back in. `.env` sits in the checkout; point `CACHE_DIR` at a folder there (`cache/`) so the GitHub cache survives deploys.
+
+On Windows the same idea runs as a scheduled task that starts at boot:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\tjabo.dev\deploy.ps1
@@ -126,7 +134,7 @@ It pulls, builds the new version in its own folder (`releases\<time>-<sha>`: `gi
 - `start-tjabo.dev.cmd` is what the task runs: `npm start` (port 8000) inside `current\`, restarted if it exits, logging to `logs\tjabo.dev.log`.
 - `.env` sits next to `deploy.ps1` and is copied into each release; `CACHE_DIR` should point at a folder outside the releases so the GitHub cache survives deploys.
 
-On Linux or anywhere else it's a normal Next.js app: `npm ci && npm run build && npm start`.
+Anywhere else it's a normal Next.js app: `npm ci && npm run build && npm start`.
 
 ## License
 

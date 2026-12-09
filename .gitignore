@@ -10,10 +10,11 @@ next-env.d.ts
 # GitHub cache (rebuilt on demand)
 /.cache/
 
-# deploy (geofront): releases, logs, the live junction
+# deploy (geofront): releases, logs, the live junction, the shared GitHub cache, the previous build
 /releases/
 /current
 /logs/
+/cache/
 
 # env files: secrets live only on the server
 .env
