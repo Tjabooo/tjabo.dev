@@ -23,7 +23,7 @@ came_up() { # came_up BUILD_ID: the unit serves that build, the home page and on
 		sleep 1
 		[[ $(live_build) == "$1" ]] || continue
 		html=$(curl -fsS -m 10 "$base/") || continue
-		asset=$(grep -o '/_next/static/[^"]*\.js' <<<"$html" | head -1)
+		asset=$(grep -o '/_next/static/[^" \\]*\.js' <<<"$html" | head -1)
 		[[ -z $asset ]] || curl -fsS -m 10 -o /dev/null "$base$asset" || continue
 		curl -fsS -m 10 -o /dev/null "$base/sv" && return 0
 	done
