@@ -55,17 +55,26 @@ if ($pw1.Length -gt 0) {
 }
 
 if ($share -and $shareHost -and $shareUser) {
-    Step "Clip share login ($share as $shareUser)"
-    $ok = $false
-    for ($try = 1; $try -le 3 -and -not $ok; $try++) {
-        $sp = Read-Host -AsSecureString "  Password for $shareUser on $shareHost (Enter = skip)"
-        if ($sp.Length -eq 0) { Write-Host '  skipped'; break }
-        cmdkey "/delete:$shareHost" 2>&1 | Out-Null
-        cmdkey "/add:$shareHost" "/user:$shareUser" "/pass:$(Plain $sp)" | Out-Null
-        net use $share /delete /y 2>&1 | Out-Null
-        $ok = Test-Path $share
-        if ($ok) { Write-Host '  saved, and the share opens' }
-        else { Write-Host "  the share does not open with that (wrong password, or $shareHost is off)" -ForegroundColor Red }
+    # The share lives on the server ($shareHost), not on another PC. $shareUser is only the Samba
+    # account's name there, so nothing else has to be switched on.
+    Step "Clip share login: $share (on the server $shareHost, Samba account '$shareUser')"
+    $tcp = New-Object Net.Sockets.TcpClient
+    $up = $false
+    try { $up = $tcp.ConnectAsync($shareHost, 445).Wait(3000) } catch { } finally { $tcp.Close() }
+    if (-not $up) {
+        Write-Host "  $shareHost does not answer right now, skipping. Run this again later or: cmdkey /add:$shareHost /user:$shareUser /pass" -ForegroundColor Red
+    } else {
+        $ok = $false
+        for ($try = 1; $try -le 3 -and -not $ok; $try++) {
+            $sp = Read-Host -AsSecureString "  Samba password for '$shareUser' on $shareHost (Enter = skip)"
+            if ($sp.Length -eq 0) { Write-Host '  skipped'; break }
+            cmdkey "/delete:$shareHost" 2>&1 | Out-Null
+            cmdkey "/add:$shareHost" "/user:$shareUser" "/pass:$(Plain $sp)" | Out-Null
+            net use $share /delete /y 2>&1 | Out-Null
+            $ok = Test-Path $share
+            if ($ok) { Write-Host '  saved, and the share opens' }
+            else { Write-Host '  wrong password (the server answered but refused it)' -ForegroundColor Red }
+        }
     }
 } else {
     Write-Host '  (no clip share found in firstlogon.ps1, skipping its login)'
