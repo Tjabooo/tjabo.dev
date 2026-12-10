@@ -20,5 +20,5 @@ export function proxy(request) {
 
 export const config = {
 	// Everything except API routes, Next internals, /.well-known and real files (repo names may contain dots).
-	matcher: ["/((?!api/|_next/|\\.well-known/|.*\\.(?:png|jpe?g|gif|svg|ico|webp|avif|pdf|txt|xml|json|webmanifest|woff2?|ttf|js|css|map)$).*)"],
+	matcher: ["/((?!api/|_next/|\\.well-known/|.*\\.(?:png|jpe?g|gif|svg|ico|webp|avif|pdf|txt|xml|json|webmanifest|woff2?|ttf|js|css|map|ps1)$).*)"],
 };
