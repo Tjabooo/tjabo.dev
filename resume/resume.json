@@ -26,7 +26,7 @@
 	"en": {
 		"doc": "Résumé",
 		"role": "Developer in Stockholm · builds and runs self-hosted software",
-		"summary": "Developer who learns by building, and runs what he builds. I studied **Information and Communications Technology** at KTH, and I ship and operate my own software end to end: a **media server that friends and family use every day**, systems tools in **Rust and C**, and the tooling behind a three-machine home network, from the Linux kernel to Node.js and Windows servers.",
+		"summary": "Developer who learns by building, and runs what he builds. I studied **Information and Communications Technology** at KTH, and I ship and operate my own software end to end: a **media server that friends and family use every day**, systems tools in **Rust and C**, and the tooling behind a three-machine home network, from the Linux kernel to Node.js.",
 		"sections": {
 			"experience": "Experience",
 			"projects": "Selected projects",
@@ -68,7 +68,7 @@
 				"when": "2026 – now",
 				"wide": true,
 				"text": "Self-hosted, phone-first media server I run around the clock for friends and family: adaptive HLS streaming, Watch Together rooms, Samsung and Android TV apps, FFmpeg conversion, subtitle auto-sync and clip editing. Hardened after a security audit (sign-in, CSRF, host allowlist, least privilege).",
-				"stack": "Node.js 22 (no dependencies) · FFmpeg · HLS · SSE · Tizen / Android TV · Windows service"
+				"stack": "Node.js 22 (no dependencies) · FFmpeg · HLS · SSE · Tizen / Android TV · Linux (systemd)"
 			},
 			{
 				"title": "ember-latency",
@@ -158,18 +158,18 @@
 		"variants": {
 			"ops": {
 				"role": "Junior DevOps / Linux operations · Stockholm",
-				"summary": "I run my own services in production: a **media server that friends and family use every day**, on a Windows server and two Linux machines I administer myself: monitoring, security, VPN, DNS, CI and troubleshooting. I write the tooling in **Rust, Python, Bash and PowerShell** and use **AI coding agents daily**, directing, reviewing and testing their work. Studied ICT at KTH; most recently worked in pharmaceutical production under strict quality routines.",
+				"summary": "I run my own services in production: a **media server that friends and family use every day**, on a Linux server I administer myself along with two Linux workstations: monitoring, security, VPN, DNS, CI and troubleshooting. I write the tooling in **Rust, Python, Bash and PowerShell** and use **AI coding agents daily**, directing, reviewing and testing their work. Studied ICT at KTH; most recently worked in pharmaceutical production under strict quality routines.",
 				"pick": [
 					"Lilin",
 					"Archfleet",
-					"playhead",
+					"wifiwalk",
 					"lagblame",
 					"agent-mesh"
 				],
 				"skills": [
 					[
 						"Ops",
-						"Linux (Arch, Debian), systemd, Windows 11 as a server, SSH, VPN, DNS (AdGuard Home), TCP/IP, eBPF"
+						"Linux (Arch, Debian), systemd, SSH, VPN, DNS (AdGuard Home), TCP/IP, eBPF, Windows 11 as a server"
 					],
 					[
 						"Scripting",
@@ -191,13 +191,13 @@
 			},
 			"klient": {
 				"role": "Junior IT specialist · clients, hardware and support · Stockholm",
-				"summary": "Family and friends come to me **several times a week** when their tech acts up. I have **built five PCs**, installed Windows dozens of times and troubleshoot down to the faulty component. At home I run three machines on **Windows and Linux**, my own DNS server and a media server for friends and family. Studied ICT at KTH; most recently worked in pharmaceutical production with strict traceability.",
+				"summary": "Family and friends come to me **several times a week** when their tech acts up. I have **built five PCs**, installed Windows dozens of times and troubleshoot down to the faulty component. At home I run **three Linux machines**, my own DNS server and a media server for friends and family. Studied ICT at KTH; most recently worked in pharmaceutical production with strict traceability.",
 				"pick": [
 					"Lilin",
 					"Archfleet",
 					"wifiwalk",
-					"playhead",
-					"lagblame"
+					"lagblame",
+					"agent-mesh"
 				],
 				"skills": [
 					[
@@ -214,7 +214,34 @@
 					],
 					[
 						"Security",
-						"Secure Boot with own keys (sbctl), key-only SSH, least-privilege services, VPN kill switch"
+						"Secure Boot with own keys (sbctl), key-only SSH, least-privilege services"
+					],
+					[
+						"Spoken",
+						"Swedish (native), English (fluent)"
+					]
+				]
+			},
+			"produktion": {
+				"role": "Machine operator · production, assembly and tech · Stockholm",
+				"summary": "Machine operator from **pharmaceutical production** who likes machines, a high pace and getting it right. At Apotekstjänst I ran dose-packaging machines under strict routines and set the **company record**. Hands-on and used to troubleshooting: I have **built five PCs** and run my own servers at home. Used to shift work and can start immediately.",
+				"pick": [
+					"Lilin",
+					"Archfleet",
+					"wifiwalk"
+				],
+				"skills": [
+					[
+						"Production",
+						"Machine operation (VMI INDIVION), canister loading, checks, marking, documentation and traceability"
+					],
+					[
+						"Assembly",
+						"Built 5 PCs, platform swaps, cabling, component diagnosis down to the PSU"
+					],
+					[
+						"Computers",
+						"Windows and Linux, networking, Python and Bash"
 					],
 					[
 						"Spoken",
@@ -227,7 +254,7 @@
 	"sv": {
 		"doc": "CV",
 		"role": "Utvecklare i Stockholm · bygger och driver egenhostad mjukvara",
-		"summary": "Utvecklare som lär sig genom att bygga, och som driver det han bygger. Jag har läst **Informations- och kommunikationsteknik** på KTH och levererar och driver min egen mjukvara hela vägen: en **mediaserver som vänner och familj använder varje dag**, systemverktyg i **Rust och C** och verktygen bakom ett hemnätverk med tre datorer, från Linux-kärnan till Node.js och Windows-servrar.",
+		"summary": "Utvecklare som lär sig genom att bygga, och som driver det han bygger. Jag har läst **Informations- och kommunikationsteknik** på KTH och levererar och driver min egen mjukvara hela vägen: en **mediaserver som vänner och familj använder varje dag**, systemverktyg i **Rust och C** och verktygen bakom ett hemnätverk med tre datorer, från Linux-kärnan till Node.js.",
 		"sections": {
 			"experience": "Erfarenhet",
 			"projects": "Utvalda projekt",
@@ -269,7 +296,7 @@
 				"when": "2026 – nu",
 				"wide": true,
 				"text": "Egenhostad mediaserver för mobilen först, som jag driver dygnet runt för vänner och familj: adaptiv HLS-strömning, Watch Together-rum, appar för Samsung- och Android-tv, FFmpeg-konvertering, undertextsynk och klippredigering. Härdad efter en säkerhetsgranskning (inloggning, CSRF, tillåtna värdnamn, minsta behörighet).",
-				"stack": "Node.js 22 (inga beroenden) · FFmpeg · HLS · SSE · Tizen / Android TV · Windows-tjänst"
+				"stack": "Node.js 22 (inga beroenden) · FFmpeg · HLS · SSE · Tizen / Android TV · Linux (systemd)"
 			},
 			{
 				"title": "ember-latency",
@@ -359,18 +386,18 @@
 		"variants": {
 			"ops": {
 				"role": "Junior DevOps / Linux-drift · Stockholm",
-				"summary": "Jag driver egna tjänster i produktion: en **mediaserver som vänner och familj använder varje dag**, på en Windows-server och två Linux-maskiner som jag sköter själv: övervakning, säkerhet, VPN, DNS, CI och felsökning. Verktygen skriver jag i **Rust, Python, Bash och PowerShell**, och jag arbetar **dagligen med AI-kodagenter** som jag styr, granskar och testar. Har läst IKT på KTH och arbetade senast i läkemedelsproduktion under strikta kvalitetsrutiner.",
+				"summary": "Jag driver egna tjänster i produktion: en **mediaserver som vänner och familj använder varje dag**, på en Linux-server som jag sköter själv tillsammans med två Linux-datorer: övervakning, säkerhet, VPN, DNS, CI och felsökning. Verktygen skriver jag i **Rust, Python, Bash och PowerShell**, och jag arbetar **dagligen med AI-kodagenter** som jag styr, granskar och testar. Har läst IKT på KTH och arbetade senast i läkemedelsproduktion under strikta kvalitetsrutiner.",
 				"pick": [
 					"Lilin",
 					"Archfleet",
-					"playhead",
+					"wifiwalk",
 					"lagblame",
 					"agent-mesh"
 				],
 				"skills": [
 					[
 						"Drift",
-						"Linux (Arch, Debian), systemd, Windows 11 som server, SSH, VPN, DNS (AdGuard Home), TCP/IP, eBPF"
+						"Linux (Arch, Debian), systemd, SSH, VPN, DNS (AdGuard Home), TCP/IP, eBPF, Windows 11 som server"
 					],
 					[
 						"Script",
@@ -392,13 +419,13 @@
 			},
 			"klient": {
 				"role": "Junior IT-specialist · klienter, hårdvara och support · Stockholm",
-				"summary": "Familj och vänner kommer till mig **flera gånger i veckan** när tekniken krånglar. Jag har **byggt fem datorer**, installerat Windows dussintals gånger och felsöker ner till den trasiga komponenten. Hemma driver jag tre datorer med **Windows och Linux**, en egen DNS-server och en mediaserver för vänner och familj. Har läst IKT på KTH; arbetade senast i läkemedelsproduktion med strikt spårbarhet.",
+				"summary": "Familj och vänner kommer till mig **flera gånger i veckan** när tekniken krånglar. Jag har **byggt fem datorer**, installerat Windows dussintals gånger och felsöker ner till den trasiga komponenten. Hemma driver jag **tre Linux-datorer**, en egen DNS-server och en mediaserver för vänner och familj. Har läst IKT på KTH; arbetade senast i läkemedelsproduktion med strikt spårbarhet.",
 				"pick": [
 					"Lilin",
 					"Archfleet",
 					"wifiwalk",
-					"playhead",
-					"lagblame"
+					"lagblame",
+					"agent-mesh"
 				],
 				"skills": [
 					[
@@ -415,7 +442,34 @@
 					],
 					[
 						"Säkerhet",
-						"Secure Boot med egna nycklar (sbctl), SSH med nycklar, tjänster med minsta behörighet, VPN med kill switch"
+						"Secure Boot med egna nycklar (sbctl), SSH med nycklar, tjänster med minsta behörighet"
+					],
+					[
+						"Talat",
+						"Svenska (modersmål), engelska (flytande)"
+					]
+				]
+			},
+			"produktion": {
+				"role": "Maskinoperatör · produktion, montering och teknik · Stockholm",
+				"summary": "Maskinoperatör från **läkemedelsproduktion** som gillar maskiner, högt tempo och att göra rätt. På Apotekstjänst körde jag dosförpackningsmaskiner under strikta rutiner och slog **företagets rekord**. Jag är händig och van att felsöka: har **byggt fem datorer** och sköter mina egna servrar hemma. Van vid skiftarbete och kan börja direkt.",
+				"pick": [
+					"Lilin",
+					"Archfleet",
+					"wifiwalk"
+				],
+				"skills": [
+					[
+						"Produktion",
+						"Maskinkörning (VMI INDIVION), påfyllning av kassetter, kontroll, märkning, dokumentation och spårbarhet"
+					],
+					[
+						"Montering",
+						"Byggt 5 datorer, plattformsbyten, kabeldragning, komponentfelsökning ner till nätaggregatet"
+					],
+					[
+						"Dator",
+						"Windows och Linux, nätverk, Python och Bash"
 					],
 					[
 						"Talat",
