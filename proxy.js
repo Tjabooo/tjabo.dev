@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
+import { isMounted } from "./lib/mounts.mjs";
 
 // English lives at the root (/, /projects/x), Swedish under /sv. Internally every page sits
 // under app/[lang], so root paths are rewritten to /en/... and /en/... redirects to the root.
 export function proxy(request) {
 	const { pathname, search } = request.nextUrl;
+	if (isMounted(pathname)) return NextResponse.next();
 	if (pathname === "/sv" || pathname.startsWith("/sv/")) return NextResponse.next();
 	if (pathname === "/en" || pathname.startsWith("/en/")) {
 		// Generated OG images are addressed by their internal path; serve them as is.

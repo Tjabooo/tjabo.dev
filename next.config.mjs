@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseMounts } from "./lib/mounts.mjs";
 
 // Each release folder is its own project root (deploy.ps1 builds inside the git checkout's releases\).
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -19,6 +20,12 @@ const nextConfig = {
 			{ protocol: "https", hostname: "github.com", pathname: "/user-attachments/**" },
 			{ protocol: "https", hostname: "user-images.githubusercontent.com" },
 		],
+	},
+	async rewrites() {
+		return parseMounts().flatMap(({ path: mount, target }) => [
+			{ source: mount, destination: `${target}${mount}` },
+			{ source: `${mount}/:path*`, destination: `${target}${mount}/:path*` },
+		]);
 	},
 	async headers() {
 		return [

@@ -83,6 +83,7 @@ Anything not listed here still appears, using what the API says.
 | `GITHUB_WEBHOOK_SECRET` | Shared secret for `/api/github` |
 | `GITHUB_OWNER`, `SITE_URL` | Override `owner` / `siteUrl` from the config |
 | `CACHE_DIR`, `GITHUB_CACHE_TTL_MINUTES` | Where and how long GitHub data is cached |
+| `MOUNTS` | Other local apps to serve under a path, `path=http://127.0.0.1:1234`, comma separated. The app must serve that path itself. Read at build time: redeploy after a change |
 | `LOC_COUNT` | `0` turns the lines-of-code count off (no tarball downloads) |
 
 Add `?perf` to the URL to log the shader's frame time to the console.
